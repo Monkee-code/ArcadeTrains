@@ -147,10 +147,12 @@ def load_config(path: Path = CONFIG_PATH) -> Config:
     entries = {g["id"]: dict(g) for g in data.get("games", [])}
     local = path.parent / LOCAL_PATH.name
     not_trains: set = set()
+    settings = dict(data.get("settings", {}))
     if local.is_file():
         try:
             mine = json.loads(local.read_text(encoding="utf-8"))
             not_trains = set(mine.get("not_trains", []))
+            settings.update(mine.get("settings", {}))  # this PC's own, such as crt_beside_games
             for g in mine.get("games", []):
                 entries[g["id"]] = {**entries.get(g["id"], {}), **g}
         except (OSError, ValueError, KeyError, TypeError) as e:
@@ -167,7 +169,7 @@ def load_config(path: Path = CONFIG_PATH) -> Config:
         if g.system not in known:
             systems.append({"id": g.system, "name": g.system, "color": "#777777"})
             known.add(g.system)
-    return Config(data.get("settings", {}), systems, data.get("emulators", {}), data.get("helpers", {}), games,
+    return Config(settings, systems, data.get("emulators", {}), data.get("helpers", {}), games,
                   not_trains)
 
 
@@ -733,7 +735,7 @@ class App:
         if not isinstance(c, dict):
             return False
         if c.get("beside_game") and not self.config.settings.get("crt_beside_games"):
-            return False  # it would put files in the game's own folder: only when you said so in launcher.json
+            return False  # it would put files in the game's own folder: only when you said so (local-games.json)
         if not c.get("dll"):  # the emulator has its own
             return self.crt_on
         try:

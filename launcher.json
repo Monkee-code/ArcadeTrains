@@ -464,13 +464,7 @@
      "label": "Calibrate the controller",
      "file": "dgoscal.exe"
     }
-   ],
-   "crt": {
-    "dll": "dxgi.dll",
-    "lines": 480,
-    "bits": 32,
-    "beside_game": true
-   }
+   ]
   },
   {
    "id": "ddgo_pro2",
@@ -509,13 +503,7 @@
      "label": "Calibrate the controller",
      "file": "dgp2cal.exe"
     }
-   ],
-   "crt": {
-    "dll": "dxgi.dll",
-    "lines": 480,
-    "bits": 32,
-    "beside_game": true
-   }
+   ]
   },
   {
    "id": "ddgo_final",
@@ -554,13 +542,7 @@
      "label": "Calibrate the controller",
      "file": "dgfncal.exe"
     }
-   ],
-   "crt": {
-    "dll": "dxgi.dll",
-    "lines": 480,
-    "bits": 32,
-    "beside_game": true
-   }
+   ]
   },
   {
    "id": "ddgo_arcade",

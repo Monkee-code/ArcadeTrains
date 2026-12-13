@@ -49,8 +49,9 @@ sources and what nobody has checked. `make_setup_doc.py` writes the same as one 
 - **DisplayMagician shortcuts** are started as they are and followed the same way.
 
 **CRT filter** (Menu): CRT-Royale through ReShade for DuckStation and PCSX2, RetroArch's own for the Nintendo 64. For the
-old PC games it would put ReShade's 32-bit DLL in the game's own folder, so it is off until `"crt_beside_games": true`
-in `launcher.json` and `ReShade32.dll` is in `Emulators/ReShade`. Never on a DLL that isn't ReShade's.
+old PC games it puts ReShade's 32-bit DLL and its settings in the game's own folder, so it is off until
+`"settings": {"crt_beside_games": true}` is in `local-games.json` (or `launcher.json`) and `ReShade32.dll` is in
+`Emulators/ReShade`. Turning the filter off takes them away again. Never on a DLL that isn't ReShade's.
 
 Not included, compared with the sister apps: mods, the updater, force feedback, MAME, TeknoParrot. Train games don't
 need them.

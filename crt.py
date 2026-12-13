@@ -34,6 +34,9 @@ def apply(exe_dir: Path, reshade: Path, opts: dict | None, on: bool, screen_heig
     if dll.exists() and not _is_reshade(dll):
         return False
     if not on or not opts.get("lines") or not ours.is_file():
+        if dll.exists():  # ours (checked above): its settings and logs go with it
+            for f in ("ReShade.ini", "ReShade2.ini", PRESET, "ReShade.log", "ReShade2.log"):
+                (exe_dir / f).unlink(missing_ok=True)
         dll.unlink(missing_ok=True)
         return False
     if not dll.exists() or dll.stat().st_size != ours.stat().st_size:

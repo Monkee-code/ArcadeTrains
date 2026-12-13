@@ -131,14 +131,17 @@ class PlanTests(unittest.TestCase):
             self.assertIn("doesn't have", wl.plan_launch(g, self.cfg, {}).problem)
 
     def test_local_games_add_to_the_cards(self):
-        (self.tmp / "launcher.json").write_text(json.dumps({"systems": [{"id": "pc", "name": "PC"}], "games": [
+        (self.tmp / "launcher.json").write_text(json.dumps({"settings": {"crt": True, "crt_beside_games": False},
+                                                            "systems": [{"id": "pc", "name": "PC"}], "games": [
             {"id": "a", "title": "A", "system": "pc", "control": {"modes": {"zuiki": "directly"}}}]}), encoding="utf-8")
-        (self.tmp / "local-games.json").write_text(json.dumps({"not_trains": ["9"], "games": [
+        (self.tmp / "local-games.json").write_text(json.dumps({"not_trains": ["9"], "settings": {"crt_beside_games": True},
+                                                               "games": [
             {"id": "a", "exe": "D:/a.exe"}, {"id": "b", "title": "B", "system": "new"}]}), encoding="utf-8")
         cfg = wl.load_config(self.tmp / "launcher.json")
         a, b = cfg.games
         self.assertEqual((a.exe, a.modes), ("D:/a.exe", {"zuiki": "directly"}))
         self.assertEqual((b.title, cfg.systems[-1]["id"], cfg.not_trains), ("B", "new", {"9"}))
+        self.assertEqual(cfg.settings, {"crt": True, "crt_beside_games": True})
 
     def test_shipped_cards(self):
         cfg = wl.load_config(Path(wl.__file__).parent / "launcher.json")
@@ -408,6 +411,29 @@ class FakeProc:
 
     def poll(self):
         return self.code
+
+
+class CrtTests(unittest.TestCase):
+    """ReShade beside a game: put there with its settings, all of it taken away again, a DLL not ours left alone."""
+
+    def test_in_and_out_again(self):
+        import crt
+        tmp = Path(tempfile.mkdtemp())
+        game, rs = tmp / "game", tmp / "ReShade"
+        game.mkdir()
+        rs.mkdir()
+        (rs / "ReShade32.dll").write_bytes(b"crosire 32")
+        (game / "D3D8.dll").write_bytes(b"dgVoodoo")
+        opts = {"dll": "dxgi.dll", "lines": 480, "bits": 32}
+        self.assertTrue(crt.apply(game, rs, opts, True, 1080))
+        (game / "ReShade.log").write_text("log")
+        self.assertEqual(sorted(f.name for f in game.iterdir()),
+                         ["ArcadeTrainsCRT.ini", "D3D8.dll", "ReShade.ini", "ReShade.log", "dxgi.dll"])
+        self.assertFalse(crt.apply(game, rs, opts, False, 1080))
+        self.assertEqual([f.name for f in game.iterdir()], ["D3D8.dll"])
+        (game / "dxgi.dll").write_bytes(b"somebody else's")
+        self.assertFalse(crt.apply(game, rs, opts, True, 1080))
+        self.assertEqual((game / "dxgi.dll").read_bytes(), b"somebody else's")
 
 
 class CaptureStopTests(unittest.TestCase):
