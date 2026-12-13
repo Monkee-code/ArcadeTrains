@@ -1,0 +1,12 @@
+.venv/
+build/
+dist/
+release/
+__pycache__/
+screens/
+launcher.log
+state.json
+controls.json
+launcher-output.txt
+art/
+local-games.json

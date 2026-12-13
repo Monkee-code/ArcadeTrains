@@ -1,0 +1,1285 @@
+{
+ "_about": "ArcadeTrains' games, emulators and settings. Relative paths start at this file's folder. Where the games are on one PC goes in local-games.json, which adds to these entries by their id. See README.md.",
+ "settings": {
+  "start_fullscreen": true,
+  "view": "grid",
+  "exit_hold_seconds": 1.5,
+  "capture_seconds": 30,
+  "crt": true,
+  "crt_beside_games": false,
+  "helpers": true
+ },
+ "systems": [
+  {
+   "id": "ddgo_pc",
+   "name": "Densha de Go! on PC",
+   "color": "#1f8f4d"
+  },
+  {
+   "id": "console",
+   "name": "Densha de Go! on consoles",
+   "color": "#2f6fd6"
+  },
+  {
+   "id": "pc",
+   "name": "Modern PC",
+   "color": "#c9792b"
+  },
+  {
+   "id": "sim",
+   "name": "Route simulators",
+   "color": "#7a55d9"
+  }
+ ],
+ "helpers": {
+  "denconv": {
+   "name": "DenConv",
+   "exe": "Tools/DenConv/denconv418-481.exe",
+   "modes": [
+    "zuiki"
+   ],
+   "url": "https://autotraintas.hariko.com/",
+   "setup": "Choose [ZUIKI Mascon], the game and the device number, then Save"
+  }
+ },
+ "emulators": {
+  "duckstation": {
+   "name": "DuckStation",
+   "url": "https://github.com/stenzek/duckstation",
+   "exe": "Emulators/DuckStation/duckstation-qt-x64-ReleaseLTCG.exe",
+   "romdir": "../../ROMs/psx",
+   "rom_ext": [
+    ".m3u",
+    ".chd",
+    ".cue",
+    ".pbp"
+   ],
+   "input": "duckstation",
+   "args": [
+    "-batch",
+    "-fullscreen",
+    "--",
+    "{rom_file}"
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 240
+   }
+  },
+  "pcsx2": {
+   "name": "PCSX2",
+   "url": "https://pcsx2.net",
+   "exe": "Emulators/PCSX2/pcsx2-qt.exe",
+   "romdir": "../../ROMs/ps2",
+   "rom_ext": [
+    ".chd",
+    ".iso"
+   ],
+   "input": "pcsx2",
+   "args": [
+    "-batch",
+    "-fullscreen",
+    "--",
+    "{rom_file}"
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 448
+   }
+  },
+  "retroarch": {
+   "name": "RetroArch",
+   "url": "https://www.retroarch.com",
+   "exe": "Emulators/RetroArch/retroarch.exe",
+   "romdir": "../../ROMs/n64",
+   "rom_ext": [
+    ".z64",
+    ".n64",
+    ".v64"
+   ],
+   "input": "retroarch",
+   "args": [
+    "-L",
+    "cores/mupen64plus_next_libretro.dll",
+    "{rom_file}"
+   ],
+   "crt": {}
+  }
+ },
+ "games": [
+  {
+   "id": "ddgo",
+   "title": "Densha de Go!",
+   "system": "ddgo_pc",
+   "year": 1999,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): in the game's own settings",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options.",
+     "This game calibrates in its own menu, not with a separate tool."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "The database says the first release needs the maker's update before it knows the DGOC-44U. Whether this copy has it wasn't checked.",
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO!",
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo2",
+   "title": "Densha de Go! 2: Kosoku-hen",
+   "system": "ddgo_pc",
+   "year": 1999,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): in the game's own settings",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options.",
+     "This game calibrates in its own menu, not with a separate tool."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "The database says the first release needs the maker's update before it knows the DGOC-44U. Whether this copy has it wasn't checked.",
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO!2 高速編",
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo2_3000",
+   "title": "Densha de Go! 2: Kosoku-hen 3000",
+   "system": "ddgo_pc",
+   "year": 2000,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): in the game's own settings",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "The controller database has no entry of its own for the 3000 edition; DenConv's manual lists it.",
+     "The year comes from the date its program was built (2000).",
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO!2 高速編 3000番台",
+   "tools": [
+    {
+     "label": "The game's own settings",
+     "file": "DengoSetting.exe"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo_nagoya",
+   "title": "Densha de Go! Nagoya Railroad",
+   "system": "ddgo_pc",
+   "year": 2000,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): Menu > Calibrate the controller",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "The database says the first release needs the maker's update before it knows the DGOC-44U. Whether this copy has it wasn't checked.",
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO! 名古屋鉄道編",
+   "tools": [
+    {
+     "label": "Calibrate the controller",
+     "file": "dgocalib.exe"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "kisha",
+   "title": "Kisha de Go!",
+   "system": "ddgo_pc",
+   "year": 2001,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): Menu > Calibrate the controller",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options.",
+     "A steam engine: the levers stand for the regulator and the brake."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "The database says the first release needs the maker's update before it knows the DGOC-44U. Whether this copy has it wasn't checked.",
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "汽車でGO!",
+   "tools": [
+    {
+     "label": "Calibrate the controller",
+     "file": "dgokcal.exe"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo_pro",
+   "title": "Densha de Go! Professional",
+   "system": "ddgo_pc",
+   "year": 2001,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): Menu > Calibrate the controller",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO! プロフェッショナル仕様",
+   "tools": [
+    {
+     "label": "Calibrate the controller",
+     "file": "dgopcal.exe"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo3",
+   "title": "Densha de Go! 3: Tsukin-hen",
+   "system": "ddgo_pc",
+   "year": 2002,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): Menu > Calibrate the controller",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO!3 通勤編",
+   "tools": [
+    {
+     "label": "Calibrate the controller",
+     "file": "DGO3CAL.EXE"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo_shinkansen",
+   "title": "Densha de Go! Shinkansen: Sanyo",
+   "system": "ddgo_pc",
+   "year": 2002,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): Menu > Calibrate the controller",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO! 新幹線 山陽新幹線編",
+   "tools": [
+    {
+     "label": "Calibrate the controller",
+     "file": "dgoscal.exe"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo_pro2",
+   "title": "Densha de Go! Professional 2",
+   "system": "ddgo_pc",
+   "year": 2003,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): Menu > Calibrate the controller",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO! プロフェッショナル2",
+   "tools": [
+    {
+     "label": "Calibrate the controller",
+     "file": "dgp2cal.exe"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo_final",
+   "title": "Densha de Go! Final",
+   "system": "ddgo_pc",
+   "year": 2004,
+   "helper": "denconv",
+   "control": {
+    "modes": {
+     "zuiki": "through DenConv",
+     "dgoc44u": "directly",
+     "dgc255": "directly"
+    },
+    "handles": "made for two, one works too",
+    "also": "keyboard",
+    "calibrate": "with a PC controller (DGOC-44U, DGC-255): Menu > Calibrate the controller",
+    "setup": [
+     "With a ZUIKI: DenConv must run beside the game. It turns the ZUIKI's notches into the game's keys. It asks Windows for administrator rights, so Windows asks you each time it opens; the launcher offers to open it before the game and leaves it open afterwards.",
+     "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
+     "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
+     "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://autotraintas.hariko.com/ (DenConv 4.18's manual)"
+    ],
+    "unverified": [
+     "Nobody has driven it with a real controller from this launcher yet."
+    ]
+   },
+   "lang": "電車でGO! FINAL",
+   "tools": [
+    {
+     "label": "Calibrate the controller",
+     "file": "dgfncal.exe"
+    }
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480,
+    "bits": 32,
+    "beside_game": true
+   }
+  },
+  {
+   "id": "ddgo_arcade",
+   "title": "Densha de Go!! (arcade)",
+   "system": "ddgo_pc",
+   "year": 2017,
+   "lang": "電車でGO!!",
+   "version_label": "Offline",
+   "versions": [
+    {
+     "id": "online",
+     "label": "Online"
+    }
+   ],
+   "control": {
+    "modes": {
+     "zuiki": "through its MasconInput add-on"
+    },
+    "handles": "one",
+    "also": "keyboard",
+    "setup": [
+     "The arcade machine has a one-handle controller. This copy carries an add-on called MasconInput that reads controllers; plug the ZUIKI in before the game starts.",
+     "It starts through its DisplayMagician shortcut, which sets the screens up and puts them back afterwards. The launcher follows the game and only ever closes the game itself."
+    ],
+    "sources": [
+     "The game's own folder: ue4ss/Mods/MasconInput"
+    ],
+    "unverified": [
+     "Which controllers MasconInput takes isn't written anywhere we found. The ZUIKI in one-handle mode is the natural first try."
+    ]
+   }
+  },
+  {
+   "id": "psx_nagoya",
+   "title": "Densha de Go! Nagoya Railroad (PS1)",
+   "lang": "電車でGO! 名古屋鉄道編",
+   "system": "console",
+   "year": 2000,
+   "emulator": "duckstation",
+   "rom": "Densha de Go! Nagoya Tetsudou-hen*",
+   "opts": {},
+   "control": {
+    "modes": {
+     "zuiki": "read by DuckStation",
+     "ps1": "read by DuckStation",
+     "n64": "read by DuckStation",
+     "saturn": "read by DuckStation",
+     "dreamcast": "read by DuckStation",
+     "generic": "notches sent by the launcher",
+     "dgoc44u": "notches sent by the launcher",
+     "dgc255": "notches sent by the launcher",
+     "learned": "notches sent by the launcher"
+    },
+    "handles": "one or two",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher tells DuckStation about your controller each time the game starts. The emulator shows a Densha de Go! controller to the game.",
+     "No controller plugged in: the keyboard is the PlayStation's pad (arrows, Z X A S, Enter)."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/stenzek/duckstation (ddgo_controller.cpp)",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation/Densha de Go! Nagoya Tetsudou-hen (Japan)"
+   ]
+  },
+  {
+   "id": "psx_pro",
+   "title": "Densha de Go! Professional (PS1)",
+   "lang": "電車でGO! プロフェッショナル仕様",
+   "system": "console",
+   "year": 1999,
+   "emulator": "duckstation",
+   "rom": "Densha de Go! Professional Shiyou*",
+   "opts": {},
+   "control": {
+    "modes": {
+     "zuiki": "read by DuckStation",
+     "ps1": "read by DuckStation",
+     "n64": "read by DuckStation",
+     "saturn": "read by DuckStation",
+     "dreamcast": "read by DuckStation",
+     "generic": "notches sent by the launcher",
+     "dgoc44u": "notches sent by the launcher",
+     "dgc255": "notches sent by the launcher",
+     "learned": "notches sent by the launcher"
+    },
+    "handles": "one or two",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher tells DuckStation about your controller each time the game starts. The emulator shows a Densha de Go! controller to the game.",
+     "No controller plugged in: the keyboard is the PlayStation's pad (arrows, Z X A S, Enter)."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/stenzek/duckstation (ddgo_controller.cpp)",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation/Densha de Go! Professional Shiyou (Japan)"
+   ]
+  },
+  {
+   "id": "n64_ddgo",
+   "title": "Densha de Go! 64",
+   "lang": "電車でGO! 64",
+   "system": "console",
+   "year": 1999,
+   "emulator": "retroarch",
+   "rom": "Densha de Go! 64*",
+   "opts": {},
+   "control": {
+    "modes": {
+     "zuiki": "sent by the launcher",
+     "n64": "sent by the launcher",
+     "ps1": "sent by the launcher",
+     "saturn": "sent by the launcher",
+     "dreamcast": "sent by the launcher",
+     "generic": "sent by the launcher",
+     "dgoc44u": "sent by the launcher",
+     "dgc255": "sent by the launcher",
+     "learned": "sent by the launcher"
+    },
+    "handles": "made for two, one works too",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher plays the Nintendo 64's train controller in port 3 and a normal pad in port 1, as the game wants it.",
+     "In the game's options choose the train controller once, if it doesn't by itself."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Nintendo_-_Nintendo_64/Densha de Go! 64 (Japan)"
+   ]
+  },
+  {
+   "id": "ps2_ddgo3",
+   "title": "Densha de Go! 3: Tsukin-hen (PS2)",
+   "lang": "電車でGO!3 通勤編",
+   "system": "console",
+   "year": 2001,
+   "emulator": "pcsx2",
+   "rom": "Densha de Go! 3 - Tsuukin-hen*",
+   "opts": {
+    "usb": "type2"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "read by PCSX2",
+     "generic": "read by PCSX2",
+     "dgoc44u": "read by PCSX2",
+     "dgc255": "read by PCSX2",
+     "ps1": "read by PCSX2 as the PS1 controller"
+    },
+    "handles": "made for two, one works too",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher plugs the Type 2 controller into PCSX2's first USB port and connects your handles and buttons to it.",
+     "No controller plugged in: the keyboard is the PlayStation 2's pad (arrows, Z X A S, Enter)."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/PCSX2/pcsx2 (usb-train.cpp)",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation_2/Densha de Go! 3 - Tsuukin-hen (Japan)"
+   ]
+  },
+  {
+   "id": "ps2_shinkansen",
+   "title": "Densha de Go! Shinkansen: Sanyo (PS2)",
+   "lang": "電車でGO! 新幹線 山陽新幹線編",
+   "system": "console",
+   "year": 2001,
+   "emulator": "pcsx2",
+   "rom": "Densha de Go! Shinkansen - San'you*",
+   "opts": {
+    "usb": "shinkansen"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "read by PCSX2",
+     "generic": "read by PCSX2",
+     "dgoc44u": "read by PCSX2",
+     "dgc255": "read by PCSX2",
+     "ps1": "read by PCSX2 as the PS1 controller"
+    },
+    "handles": "made for two, one works too",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher plugs the Shinkansen controller into PCSX2's first USB port and connects your handles and buttons to it.",
+     "No controller plugged in: the keyboard is the PlayStation 2's pad (arrows, Z X A S, Enter)."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/PCSX2/pcsx2 (usb-train.cpp)",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation_2/Densha de Go! Shinkansen - San'you Shinkansen-hen (Japan) (v2.01)",
+    "Sony_-_PlayStation_2/Densha de Go! Shinkansen - San'you Shinkansen-hen (Japan)"
+   ]
+  },
+  {
+   "id": "ps2_ryojouhen",
+   "title": "Densha de Go! Ryojou-hen (PS2)",
+   "lang": "電車でGO! 旅情編",
+   "system": "console",
+   "year": 2002,
+   "emulator": "pcsx2",
+   "rom": "Densha de Go! Ryojou-hen*",
+   "opts": {
+    "usb": "ryojouhen"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "read by PCSX2",
+     "generic": "read by PCSX2",
+     "dgoc44u": "read by PCSX2",
+     "dgc255": "read by PCSX2"
+    },
+    "handles": "made for two, one works too",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher plugs the Ryojou-hen controller into PCSX2's first USB port and connects your handles and buttons to it.",
+     "No controller plugged in: the keyboard is the PlayStation 2's pad (arrows, Z X A S, Enter)."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/PCSX2/pcsx2 (usb-train.cpp)",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation_2/Densha de Go! Ryojou-hen (Japan)"
+   ]
+  },
+  {
+   "id": "ps2_pro2",
+   "title": "Densha de Go! Professional 2 (PS2)",
+   "lang": "電車でGO! プロフェッショナル2",
+   "system": "console",
+   "year": 2003,
+   "emulator": "pcsx2",
+   "rom": "Densha de Go! Professional 2*",
+   "opts": {
+    "usb": "type2"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "read by PCSX2",
+     "generic": "read by PCSX2",
+     "dgoc44u": "read by PCSX2",
+     "dgc255": "read by PCSX2"
+    },
+    "handles": "made for two, one works too",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher plugs the Type 2 controller into PCSX2's first USB port and connects your handles and buttons to it.",
+     "No controller plugged in: the keyboard is the PlayStation 2's pad (arrows, Z X A S, Enter)."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/PCSX2/pcsx2 (usb-train.cpp)",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation_2/Densha de Go! Professional 2 (Japan) (v2.03)",
+    "Sony_-_PlayStation_2/Densha de Go! Professional 2 (Japan)"
+   ]
+  },
+  {
+   "id": "ps2_final",
+   "title": "Densha de Go! Final (PS2)",
+   "lang": "電車でGO! FINAL",
+   "system": "console",
+   "year": 2004,
+   "emulator": "pcsx2",
+   "rom": "Densha de Go! Final*",
+   "opts": {
+    "usb": "type2"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "read by PCSX2",
+     "generic": "read by PCSX2",
+     "dgoc44u": "read by PCSX2",
+     "dgc255": "read by PCSX2"
+    },
+    "handles": "made for two, one works too",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "Nothing to set up: the launcher plugs the Type 2 controller into PCSX2's first USB port and connects your handles and buttons to it.",
+     "No controller plugged in: the keyboard is the PlayStation 2's pad (arrows, Z X A S, Enter)."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/PCSX2/pcsx2 (usb-train.cpp)",
+     "https://github.com/MarcRiera/ddgo-pnp-controller"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation_2/Densha de Go! Final (Japan)"
+   ]
+  },
+  {
+   "id": "ps2_tokyu",
+   "title": "Train Simulator + Densha de Go! Tokyu Line (PS2)",
+   "lang": "Train Simulator+電車でGO! 東京急行編",
+   "system": "console",
+   "year": 2003,
+   "emulator": "pcsx2",
+   "rom": "Train Simulator + Densha de Go! Tokyo Kyuukou-hen*",
+   "opts": {
+    "usb": "mascon"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "notches sent by the launcher",
+     "generic": "notches sent by the launcher",
+     "dgoc44u": "notches sent by the launcher",
+     "dgc255": "notches sent by the launcher"
+    },
+    "handles": "one",
+    "also": "gamepad or keyboard",
+    "setup": [
+     "The launcher plugs Sony's Train Mascon into PCSX2 and steps its handle to wherever yours is.",
+     "The reverser starts in the middle. On a ZUIKI, R moves it forward and L back; on the keyboard 4 and 3.",
+     "If the game's notch and yours ever differ, put your handle in emergency: both start from there again."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://github.com/PCSX2/pcsx2 (usb-train.cpp)"
+    ],
+    "unverified": [
+     "Worked out from the emulator's and the controllers' own numbers and tested with simulated devices; not driven with a real one yet."
+    ]
+   },
+   "libretro": [
+    "Sony_-_PlayStation_2/Train Simulator + Densha de Go! Tokyo Kyuukou-hen (Japan)"
+   ]
+  },
+  {
+   "id": "jreast",
+   "title": "JR EAST Train Simulator",
+   "system": "pc",
+   "year": 2022,
+   "link": "steam://rungameid/2111630",
+   "url": "https://store.steampowered.com/app/2111630/",
+   "control": {
+    "modes": {
+     "zuiki": "directly"
+    },
+    "handles": "one",
+    "also": "gamepad, keyboard",
+    "setup": [
+     "It knows the ZUIKI MasCon and the MasCon PRO. Put the handle in neutral before you plug it in, then choose the ZUIKI layout in the game's controller settings in Steam."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://steamcommunity.com/app/2111630/discussions/",
+     "https://github.com/cracrayol/ZUIKI_to_JRE"
+    ],
+    "unverified": []
+   }
+  },
+  {
+   "id": "traincrew",
+   "title": "TRAIN CREW",
+   "system": "pc",
+   "year": 2021,
+   "link": "steam://rungameid/1618290",
+   "url": "https://store.steampowered.com/app/1618290/",
+   "control": {
+    "modes": {
+     "zuiki": "directly",
+     "dgoc44u": "directly"
+    },
+    "handles": "one or two",
+    "also": "gamepad, keyboard",
+    "setup": [
+     "It knows the ZUIKI and the DGOC-44U. Choose yours in the game's own controller settings.",
+     "In Steam, if the handle does nothing: right-click the game > Properties > Controller, and turn Steam Input off."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/"
+    ],
+    "unverified": []
+   }
+  },
+  {
+   "id": "hmmsim",
+   "title": "Hmmsim Metro",
+   "system": "pc",
+   "year": 2021,
+   "link": "steam://rungameid/1591420",
+   "url": "https://store.steampowered.com/app/1591420/",
+   "control": {
+    "modes": {
+     "zuiki": "directly"
+    },
+    "handles": "one",
+    "also": "keyboard",
+    "setup": [
+     "It knows the ZUIKI. Choose it in the game's own controller settings.",
+     "In Steam, if the handle does nothing: right-click the game > Properties > Controller, and turn Steam Input off."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://jeminie.kr/Hmmsim-Metro"
+    ],
+    "unverified": []
+   }
+  },
+  {
+   "id": "hakodate",
+   "title": "TRAMCITY HAKODATE",
+   "system": "pc",
+   "year": 2024,
+   "link": "steam://rungameid/2614000",
+   "url": "https://store.steampowered.com/app/2614000/",
+   "control": {
+    "modes": {
+     "zuiki": "directly"
+    },
+    "handles": "one",
+    "also": "keyboard",
+    "setup": [
+     "It knows the ZUIKI. Plug it in before the game starts.",
+     "In Steam, if the handle does nothing: right-click the game > Properties > Controller, and turn Steam Input off."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/"
+    ],
+    "unverified": []
+   }
+  },
+  {
+   "id": "derail",
+   "title": "Derail Valley",
+   "system": "pc",
+   "year": 2019,
+   "link": "steam://rungameid/588030",
+   "url": "https://store.steampowered.com/app/588030/",
+   "control": {
+    "modes": {},
+    "handles": "several separate levers in the cab",
+    "also": "gamepad, keyboard and mouse",
+    "setup": [
+     "The game itself has no train controller support that we found. Its engines have several levers, so one master controller can only stand for one of them.",
+     "Recommended: the keyboard or a gamepad.",
+     "Another way: the community add-on Loco Analogue Control ties a controller's axis to a lever. It needs a mod loader, and its settings are made again after each game update. Ask before it is installed: nothing here installs it."
+    ],
+    "sources": [
+     "https://github.com/Matthew-J-Green/dv-loco-analogue-control-mod",
+     "https://store.steampowered.com/app/588030/"
+    ],
+    "unverified": [
+     "How well the add-on takes a ZUIKI's notches."
+    ]
+   }
+  },
+  {
+   "id": "trainlife",
+   "title": "Train Life: A Railway Simulator",
+   "system": "pc",
+   "year": 2022,
+   "link": "steam://rungameid/1330660",
+   "url": "https://store.steampowered.com/app/1330660/",
+   "control": {
+    "modes": {},
+    "handles": "separate throttle and brake",
+    "also": "gamepad, keyboard",
+    "setup": [
+     "Nothing was found about train controllers in this game. Steam lists partial gamepad support.",
+     "Recommended: a gamepad or the keyboard (W more throttle, E more brake, D brake off, R reverse).",
+     "Another way: a program like JoyToKey that presses those keys for each notch. It isn't installed by this launcher."
+    ],
+    "sources": [
+     "https://store.steampowered.com/app/1330660/",
+     "https://gameskeys.net/train-life-a-railway-simulator-controls-guide/"
+    ],
+    "unverified": [
+     "That it has no train controller support: we only found no word of it."
+    ]
+   }
+  },
+  {
+   "id": "simrail",
+   "title": "SimRail: The Railway Simulator",
+   "system": "pc",
+   "year": 2024,
+   "link": "steam://rungameid/1422130",
+   "url": "https://store.steampowered.com/app/1422130/",
+   "control": {
+    "modes": {},
+    "handles": "two or more, depending on the engine",
+    "also": "gamepad, keyboard",
+    "setup": [
+     "No direct support for Japanese train controllers was found. Steam lists full gamepad support.",
+     "Recommended: the keyboard or a gamepad.",
+     "Another way: SimRail-MQTT, a community program that ties joysticks to the game's own control interface. It isn't installed by this launcher."
+    ],
+    "sources": [
+     "https://github.com/ValeriyRadchenko/SimRail-MQTT",
+     "https://store.steampowered.com/app/1422130/"
+    ],
+    "unverified": [
+     "Whether a later update of the game added joysticks."
+    ]
+   }
+  },
+  {
+   "id": "tsw2020",
+   "title": "Train Sim World 2020",
+   "system": "pc",
+   "year": 2017,
+   "link": "steam://rungameid/530070",
+   "url": "https://store.steampowered.com/app/530070/",
+   "control": {
+    "modes": {},
+    "handles": "one or two, depending on the train",
+    "also": "gamepad, keyboard",
+    "setup": [
+     "The game takes gamepads, keyboards and the RailDriver desk, but no Japanese train controller.",
+     "Recommended: a gamepad.",
+     "Community programs for joysticks exist, but they name the later editions."
+    ],
+    "sources": [
+     "https://github.com/LiamMartens/tsw-controller-app",
+     "https://github.com/DerJantob/TSW2_Controller",
+     "https://forums.dovetailgames.com/"
+    ],
+    "unverified": [
+     "The community programs with a ZUIKI and this edition."
+    ]
+   }
+  },
+  {
+   "id": "tsw2",
+   "title": "Train Sim World 2",
+   "system": "pc",
+   "year": 2020,
+   "link": "steam://rungameid/1282590",
+   "url": "https://store.steampowered.com/app/1282590/",
+   "control": {
+    "modes": {},
+    "handles": "one or two, depending on the train",
+    "also": "gamepad, keyboard",
+    "setup": [
+     "The game takes gamepads, keyboards and the RailDriver desk, but no Japanese train controller.",
+     "Recommended: a gamepad.",
+     "Another way: TSW2_Controller, a community program that moves the levers for a joystick. It isn't installed by this launcher."
+    ],
+    "sources": [
+     "https://github.com/LiamMartens/tsw-controller-app",
+     "https://github.com/DerJantob/TSW2_Controller",
+     "https://forums.dovetailgames.com/"
+    ],
+    "unverified": [
+     "The community programs with a ZUIKI and this edition."
+    ]
+   }
+  },
+  {
+   "id": "tsw3",
+   "title": "Train Sim World 3",
+   "system": "pc",
+   "year": 2022,
+   "link": "steam://rungameid/1944790",
+   "url": "https://store.steampowered.com/app/1944790/",
+   "control": {
+    "modes": {},
+    "handles": "one or two, depending on the train",
+    "also": "gamepad, keyboard",
+    "setup": [
+     "The game takes gamepads, keyboards and the RailDriver desk, but no Japanese train controller.",
+     "Recommended: a gamepad.",
+     "Another way: TSW Controller App, a community program for joysticks. It names editions 5 to 7, so try it here without promises. It isn't installed by this launcher."
+    ],
+    "sources": [
+     "https://github.com/LiamMartens/tsw-controller-app",
+     "https://github.com/DerJantob/TSW2_Controller",
+     "https://forums.dovetailgames.com/"
+    ],
+    "unverified": [
+     "The community programs with a ZUIKI and this edition."
+    ]
+   }
+  },
+  {
+   "id": "bve5",
+   "title": "BVE Trainsim 5",
+   "system": "sim",
+   "year": 2011,
+   "url": "https://bvets.net/en/",
+   "needs": [
+    {
+     "file": "%USERPROFILE%/Documents/BveTs/Scenarios/*",
+     "what": "routes and trains (scenarios) to drive"
+    }
+   ],
+   "plugin": {
+    "file": "Input Devices/ZKNS_001interface.dll",
+    "what": "ZUIKI plug-in",
+    "mode": "zuiki"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "with saha209's plug-in",
+     "dgoc44u": "with a plug-in of its own"
+    },
+    "handles": "one or two, depending on the train",
+    "also": "keyboard",
+    "setup": [
+     "Drive with your controller through BVE's input devices: right-click in BVE > Settings > Input devices, and tick the one for your controller.",
+     "ZUIKI: needs saha209's ZUIKI interface (three files) in this BVE's Input Devices folder. It takes the first controller it finds, so unplug other gamepads and joysticks.",
+     "BVE drives nothing by itself: it needs routes and trains (scenarios), in Documents\\BveTs\\Scenarios."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "http://saha209kame.web.fc2.com/BVE_ATSPI.html"
+    ],
+    "unverified": [
+     "The year of this version."
+    ]
+   }
+  },
+  {
+   "id": "bve6",
+   "title": "BVE Trainsim 6",
+   "system": "sim",
+   "year": 2020,
+   "url": "https://bvets.net/en/",
+   "needs": [
+    {
+     "file": "%USERPROFILE%/Documents/BveTs/Scenarios/*",
+     "what": "routes and trains (scenarios) to drive"
+    }
+   ],
+   "plugin": {
+    "file": "Input Devices/ZKNS_001interface.dll",
+    "what": "ZUIKI plug-in",
+    "mode": "zuiki"
+   },
+   "control": {
+    "modes": {
+     "zuiki": "with saha209's plug-in",
+     "dgoc44u": "with a plug-in of its own"
+    },
+    "handles": "one or two, depending on the train",
+    "also": "keyboard",
+    "setup": [
+     "Drive with your controller through BVE's input devices: right-click in BVE > Settings > Input devices, and tick the one for your controller.",
+     "ZUIKI: needs saha209's ZUIKI interface (three files) in this BVE's Input Devices folder. It takes the first controller it finds, so unplug other gamepads and joysticks.",
+     "BVE drives nothing by itself: it needs routes and trains (scenarios), in Documents\\BveTs\\Scenarios."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "http://saha209kame.web.fc2.com/BVE_ATSPI.html"
+    ],
+    "unverified": [
+     "The year of this version."
+    ]
+   }
+  },
+  {
+   "id": "openbve",
+   "title": "openBVE",
+   "system": "sim",
+   "year": 2009,
+   "url": "https://openbve-project.net/",
+   "needs": [
+    {
+     "file": "UserData/LegacyContent/Railway/Route/*|UserData/LegacyContent/Route/*",
+     "what": "routes and trains to drive"
+    }
+   ],
+   "control": {
+    "modes": {
+     "zuiki": "built in",
+     "dgoc44u": "built in",
+     "dgc255": "built in",
+     "generic": "built in",
+     "ps1": "built in, after calibrating",
+     "n64": "built in, after calibrating",
+     "saturn": "built in, after calibrating",
+     "dreamcast": "built in, after calibrating"
+    },
+    "handles": "one or two, depending on the train",
+    "also": "keyboard, gamepad",
+    "calibrate": "only the PlayStation, Nintendo 64, Saturn and Dreamcast kinds, in openBVE's plug-in settings",
+    "setup": [
+     "In openBVE: Options > Input devices > tick the Densha de Go! controller plug-in, press Config and choose your controller.",
+     "openBVE drives nothing by itself: it needs routes and trains."
+    ],
+    "sources": [
+     "https://traincontrollerdb.marcriera.cat/software/",
+     "https://openbve-project.net/play-cabcontrollers"
+    ],
+    "unverified": []
+   }
+  }
+ ]
+}

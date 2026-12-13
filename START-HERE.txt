@@ -1,0 +1,22 @@
+ArcadeTrains
+============
+
+A fullscreen menu for train games, used from a train controller. It is only the launcher: no games, ROMs, BIOS files,
+emulators or game pictures. You add your own.
+
+1. Put the ArcadeTrains folder anywhere you can write (not Program Files) and run ArcadeTrains.exe.
+2. Plug in your train controller. A ZUIKI MasCon works as it comes; so does a Densha de Go! Plug & Play with the
+   ddgo-pnp-controller firmware in any of its modes, and the PC controllers DGOC-44U and DGC-255.
+   Power a notch: next game. Brake a notch: previous game. Emergency: back to where you were.
+   A (on a Plug & Play: its A too): start. START: Menu. X or R / L: next or previous group.
+   Hold START + SELECT (a Plug & Play: SELECT + START, which is HOME) for a second and a half to end a game.
+   Any other controller: Menu > Learn your controls (F2).
+3. The keyboard always works: arrows browse, Page Up / Page Down change group, Enter starts, Esc opens the Menu,
+   hold Esc to end a game.
+4. Before a game the launcher says when your controller isn't one the game can read, and how to switch.
+   Menu > Controller help for this game has the whole setup.
+5. The emulators go in Emulators\DuckStation, Emulators\PCSX2 and Emulators\RetroArch, their games in ROMs\psx,
+   ROMs\ps2 and ROMs\n64. Games installed elsewhere go in local-games.json beside the exe. The line under a game's
+   name says what is missing and where it goes.
+
+When something goes wrong, launcher.log beside the exe says what happened.
