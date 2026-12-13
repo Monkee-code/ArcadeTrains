@@ -280,6 +280,48 @@ class AppTests(unittest.TestCase):
                     break
         self.assertEqual((closed, self.app.state), ([True], "browse"))
 
+    def test_a_game_that_starts_itself_again_is_still_followed(self):
+        folder = Path(tempfile.mkdtemp())
+        exe = folder / "perfect.exe"
+        exe.write_bytes(b"")
+        game = wl.Game(id="restarts", title="R", system="ddgo_pc", exe=str(exe))
+        now = {1}
+
+        class Ended:
+            pid = 99
+
+            def poll(self):
+                return 0
+
+        with mock.patch.object(wl.subprocess, "Popen", lambda *a, **k: Ended()), \
+                mock.patch.object(steam, "FolderRun", lambda f, real=steam.FolderRun: real(f, lambda _: set(now))):
+            self.app.launch(game)
+            self.assertEqual(self.app.state, "running")
+            now.add(8)  # its second program, from the same folder; then the first one ends
+            self.step(2)
+            self.assertEqual((self.app.state, self.app.follow.state), ("running", "running"))
+            now.discard(8)
+            self.step(6)
+        self.assertEqual(self.app.state, "browse")
+
+    def test_a_game_that_simply_ends_is_not_waited_for_long(self):
+        folder = Path(tempfile.mkdtemp())
+        exe = folder / "game.exe"
+        exe.write_bytes(b"")
+        game = wl.Game(id="ends", title="E", system="ddgo_pc", exe=str(exe))
+
+        class Ended:
+            pid = 99
+
+            def poll(self):
+                return 0
+
+        with mock.patch.object(wl.subprocess, "Popen", lambda *a, **k: Ended()), \
+                mock.patch.object(steam, "FolderRun", lambda f, real=steam.FolderRun: real(f, lambda _: set())):
+            self.app.launch(game)
+            self.step(8)
+        self.assertEqual((self.app.state, self.app.toast_msg), ("browse", ""))
+
     def test_a_game_not_installed_opens_its_steam_page(self):
         opened = []
         with mock.patch.object(steam, "installed_apps", lambda: {}), \

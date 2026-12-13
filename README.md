@@ -42,7 +42,8 @@ sources and what nobody has checked. `make_setup_doc.py` writes the same as one 
 - **PlayStation 2 (PCSX2)**: the game's own USB train controller (Type 2, Shinkansen, Ryojou-hen, Train Mascon), read
   straight from a ZUIKI, Generic or DGOC-44U; the Train Mascon's step handle is followed by key presses.
 - **Nintendo 64 (RetroArch, Mupen64Plus-Next)**: the launcher sends the train controller's button patterns to port 3 and
-  a pad to port 1 through RetroArch's network pad, on this PC only.
+  a pad to port 1 through RetroArch's network pad (UDP 55400 and 55402 while that game runs; Windows Firewall
+  keeps other PCs out: it adds a blocking rule for RetroArch the first time).
 - **Steam games** start through Steam; the launcher follows the game by its folder to know when it runs and ends, and
   closes only what started from that folder after it.
 - **DisplayMagician shortcuts** are started as they are and followed the same way.

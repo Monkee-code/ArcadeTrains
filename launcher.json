@@ -127,6 +127,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options.",
      "This game calibrates in its own menu, not with a separate tool."
     ],
@@ -167,6 +168,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options.",
      "This game calibrates in its own menu, not with a separate tool."
     ],
@@ -207,7 +209,9 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
-     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
+     "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options.",
+     "First: it closed by itself at once on this PC; it has no settings file yet (dengo3k.ini). Open Menu > The game's own settings (DengoSetting.exe) once and save. Not checked whether that is all it needs."
     ],
     "sources": [
      "https://traincontrollerdb.marcriera.cat/software/",
@@ -231,7 +235,14 @@
     "lines": 480,
     "bits": 32,
     "beside_game": true
-   }
+   },
+   "needs": [
+    {
+     "file": "dengo3k.ini",
+     "what": "settings",
+     "say": "it has no settings yet (BIN\\dengo3k.ini) and closes at once here: save them once in Menu > The game's own settings"
+    }
+   ]
   },
   {
    "id": "ddgo_nagoya",
@@ -253,6 +264,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
     ],
     "sources": [
@@ -298,6 +310,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options.",
      "A steam engine: the levers stand for the regulator and the brake."
     ],
@@ -344,6 +357,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
     ],
     "sources": [
@@ -388,6 +402,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
     ],
     "sources": [
@@ -432,6 +447,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
     ],
     "sources": [
@@ -476,6 +492,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
     ],
     "sources": [
@@ -520,6 +537,7 @@
      "Once, with the mouse (Menu > Open DenConv): choose [ZUIKI Mascon] as the controller, this game as the software, and the input device number that answers when the handle leaves emergency; press Save. Every time after that, press Load in DenConv.",
      "In the game's own options, leave the controller on KEYBOARD when DenConv is used. On JOYSTICK the two get in each other's way.",
      "Don't give DenConv's buttons the ZUIKI's ZL: the handle presses it at emergency.",
+     "DenConv finds the game by its window title. If its HWND stays 0 with the game running: turn off anything that writes in the title (an FPS counter), and start the game and DenConv with the same language setting. On this PC the title reads ???GO! because Windows' language for old programs isn't Japanese; DenConv expects that, but not a game started alone through a Japanese-locale tool.",
      "With a DGOC-44U (a modded Plug & Play: hold RIGHT while plugging it in): no DenConv. Calibrate once with the game's own tool, then choose the joystick in the game's options."
     ],
     "sources": [
@@ -1195,7 +1213,9 @@
     "setup": [
      "Drive with your controller through BVE's input devices: right-click in BVE > Settings > Input devices, and tick the one for your controller.",
      "ZUIKI: needs saha209's ZUIKI interface (three files) in this BVE's Input Devices folder. It takes the first controller it finds, so unplug other gamepads and joysticks.",
-     "BVE drives nothing by itself: it needs routes and trains (scenarios), in Documents\\BveTs\\Scenarios."
+     "BVE drives nothing by itself: it needs routes and trains (scenarios), in Documents\\BveTs\\Scenarios.",
+     "The first time, BVE asks for its language (English or Japanese) in a small window; it needs a mouse or Enter once.",
+     "Seen here: it started and showed that language window (tested without a controller)."
     ],
     "sources": [
      "https://traincontrollerdb.marcriera.cat/software/",
@@ -1233,7 +1253,9 @@
     "setup": [
      "Drive with your controller through BVE's input devices: right-click in BVE > Settings > Input devices, and tick the one for your controller.",
      "ZUIKI: needs saha209's ZUIKI interface (three files) in this BVE's Input Devices folder. It takes the first controller it finds, so unplug other gamepads and joysticks.",
-     "BVE drives nothing by itself: it needs routes and trains (scenarios), in Documents\\BveTs\\Scenarios."
+     "BVE drives nothing by itself: it needs routes and trains (scenarios), in Documents\\BveTs\\Scenarios.",
+     "The first time, BVE asks for its language (English or Japanese) in a small window; it needs a mouse or Enter once.",
+     "Seen here: it started and showed that language window (tested without a controller)."
     ],
     "sources": [
      "https://traincontrollerdb.marcriera.cat/software/",

@@ -97,7 +97,7 @@ class Game:
     version_label: str | None = None
     helper: str | None = None  # a program from "helpers" that must run beside it with some controllers
     tools: list | None = None  # its own tools for the Menu: [{"label", "file"}], from its folder
-    needs: list | None = None  # what it can't do without: [{"file": "a/*|b", "what": "routes"}], from its folder
+    needs: list | None = None  # what it can't do without: [{"file": "a/*|b", "what": "routes", "say"}], from its folder
     plugin: dict | None = None  # what one controller needs there: {"file", "what", "mode"}
     libretro: list | None = None  # "<repository>/<file name>" in libretro-thumbnails, for its card picture
     capture_after: float | None = None  # seconds from start to its title screen, for Capture title screens
@@ -243,8 +243,8 @@ def any_file(choices: str, base: Path) -> bool:
 
 
 def missing_needs(game: Game, folder: Path) -> str:
-    """What the game has nothing to do without, when that isn't there."""
-    return "; ".join(n["what"] for n in game.needs or [] if not any_file(n["file"], folder))
+    """What the game has nothing to do without, when that isn't there: "it has no routes"."""
+    return "; ".join(n.get("say") or f"it has no {n['what']}" for n in game.needs or [] if not any_file(n["file"], folder))
 
 
 def plan_launch(game: Game, config: Config, apps: dict) -> LaunchPlan:
@@ -293,7 +293,7 @@ def plan_launch(game: Game, config: Config, apps: dict) -> LaunchPlan:
     cmd = [str(exe_path), *(str(a).format(**values) for a in template)]
     lacks = missing_needs(game, exe_path.parent)
     return LaunchPlan(cmd, resolve_path(game.cwd or exe_path.parent, APP_DIR), None, game.url,
-                      folder=exe_path.parent, warning=f"Starts, but it has no {lacks}" if lacks else "")
+                      folder=exe_path.parent, warning=f"Starts, but {lacks}" if lacks else "")
 
 
 def kill_tree(proc: subprocess.Popen) -> None:
@@ -535,6 +535,7 @@ class App:
         self.learner: mascon.Learner | None = None
         self.proc: subprocess.Popen | None = None  # the game, when the launcher started it itself
         self.follow: steam.FolderRun | None = None  # the game, when Steam or a shortcut did
+        self.watch: steam.FolderRun | None = None  # its folder, for a PC game that restarts itself as a new program
         self.bridge = None  # what hands the notches to an emulator that can't read the controller
         self.closing: threading.Thread | None = None
         self.running_game: Game | None = None
@@ -782,6 +783,8 @@ class App:
         self.pids_age -= dt
         if self.pids_age <= 0 and self.proc:
             self.run_pids, self.pids_age = artwork.process_tree(self.proc.pid), 1.0
+        elif self.follow:
+            self.run_pids = self.follow.pids
         pid = ctypes.c_ulong()
         u32 = ctypes.windll.user32
         u32.GetForegroundWindow.restype = ctypes.c_void_p
@@ -824,6 +827,7 @@ class App:
                 f"following {show_path(plan.folder)}")
         else:
             cmd, env = self.start_command(eg, plan)
+            self.watch = None if eg.emulator else steam.FolderRun(Path(cmd[0]).parent)
             try:
                 self.proc = subprocess.Popen(cmd, cwd=str(plan.cwd), env=env)
             except OSError as e:
@@ -838,6 +842,18 @@ class App:
         self.run_pids, self.pids_age, self.run_time, self.combo_held = set(), 0.0, 0.0, 0.0
         self.state = "running"
         self.set_window_visible(False)
+
+    def hand_over(self) -> bool:
+        """The program the launcher started has ended: if the game goes on as another program from its folder
+        (Densha de Go! Final starts itself again), follows that instead. Waits a few seconds for it."""
+        w, self.watch = self.watch, None
+        if not w:
+            return False
+        w.time, w.PATIENCE, w.handover = 0.0, 6.0, True
+        self.proc, self.follow = None, w
+        log(f"{self.running_game.id if self.running_game else 'game'}: its program ended; "
+            f"following {show_path(w.folder)} for a while")
+        return True
 
     def close_game(self):
         """Ends the running game: asks it first when the launcher only follows it. Never anything else."""
@@ -855,11 +871,11 @@ class App:
 
     def game_ended(self, killed: bool):
         title = self.running_game.title if self.running_game else "The game"
-        never = bool(self.follow and self.follow.never_came)
+        never = bool(self.follow and self.follow.never_came and not getattr(self.follow, "handover", False))
         log(f"{title}: {'closed' if killed else 'never came up' if never else 'ended'} after {self.run_time:.0f} s")
         if self.bridge:
             self.bridge.release()
-        self.proc = self.follow = self.bridge = self.closing = self.running_game = None
+        self.proc = self.follow = self.watch = self.bridge = self.closing = self.running_game = None
         self.set_window_visible(True)
         self.state = "browse"
         self.esc_guard, self.held_keys, self.key_actions = True, set(), []
@@ -945,8 +961,9 @@ class App:
                 self.game_ended(killed=False)
                 return
         elif self.proc is None or self.proc.poll() is not None:
-            self.game_ended(killed=False)
-            return
+            if not self.hand_over():
+                self.game_ended(killed=False)
+                return
         if self.bridge:
             c = self.pads.main()
             if c:
