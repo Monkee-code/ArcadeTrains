@@ -18,37 +18,60 @@ def thickness(screen_height: int, lines: int) -> int:
     return max(1, round(screen_height / max(1, lines)))
 
 
-def _is_reshade(dll: Path) -> bool:
-    try:
-        return b"crosire" in dll.read_bytes()
-    except OSError:
-        return False
-
-
 def apply(exe_dir: Path, reshade: Path, opts: dict | None, on: bool, screen_height: int) -> bool:
     """opts: {"dll": "dxgi.dll", "lines": 240, "bits": 32 for an old program}. Returns whether the filter will be there."""
     dll_name = (opts or {}).get("dll")
     if not dll_name:
         return False
     dll, ours = exe_dir / dll_name, reshade / f"ReShade{(opts or {}).get('bits', 64)}.dll"
-    if dll.exists() and not _is_reshade(dll):
-        return False
-    if not on or not opts.get("lines") or not ours.is_file():
-        if dll.exists():  # ours (checked above): its settings and logs go with it
-            for f in ("ReShade.ini", "ReShade2.ini", PRESET, "ReShade.log", "ReShade2.log"):
-                (exe_dir / f).unlink(missing_ok=True)
-        dll.unlink(missing_ok=True)
-        return False
-    if not dll.exists() or dll.stat().st_size != ours.stat().st_size:
-        shutil.copyfile(ours, dll)
     try:
         shaders = os.path.relpath(reshade / "Shaders", exe_dir)
     except ValueError:  # another drive
         shaders = str(reshade / "Shaders")
-    (exe_dir / "ReShade.ini").write_text(
+    config = (
         f"[GENERAL]\nEffectSearchPaths={shaders}\nTextureSearchPaths={shaders}\nPresetPath=.\\{PRESET}\n"
-        "PerformanceMode=1\n\n[OVERLAY]\nTutorialProgress=4\nShowClock=0\nShowFPS=0\n", encoding="utf-8")
-    (exe_dir / PRESET).write_text(
+        "PerformanceMode=1\n\n[OVERLAY]\nTutorialProgress=4\nShowClock=0\nShowFPS=0\n")
+    level = thickness(screen_height, opts.get("lines") or 1)
+    template = (
         "Techniques=CRT_Royale@crt-royale.fx\nTechniqueSorting=CRT_Royale@crt-royale.fx\n\n[crt-royale.fx]\n"
-        f"geom_mode_runtime=0\nborder_size=0.000000\nscanline_thickness={thickness(screen_height, opts['lines'])}\n", encoding="utf-8")
+        f"geom_mode_runtime=0\nborder_size=0.000000\nscanline_thickness={level}\n")
+    ini, preset = exe_dir / "ReShade.ini", exe_dir / PRESET
+    if dll_name.lower() != "dxgi.dll" or not ours.is_file():
+        return False
+    for path in (dll, ini, preset):
+        if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
+            return False
+    # ReShade expands the INI on first use. Preserve those settings and all logs.
+    existing = ini.exists() or preset.exists()
+    if existing:
+        if not (ini.exists() and preset.exists()):
+            return False
+        lines = ini.read_bytes().splitlines()
+        for key in ("EffectSearchPaths", "TextureSearchPaths", "PresetPath"):
+            prefix = key + "="
+            expected = next(x for x in config.splitlines() if x.startswith(prefix))
+            if [x for x in lines if x.startswith(prefix.encode())] != [expected.encode()]:
+                return False
+        old = preset.read_bytes().replace(b"\r\n", b"\n")
+        prefix = template.rsplit("=", 1)[0].encode() + b"="
+        if not old.startswith(prefix) or not old[len(prefix):].removesuffix(b"\n").isdigit():
+            return False
+    if dll.exists():
+        if not existing or dll.read_bytes() != ours.read_bytes():
+            return False
+        if not on:
+            dll.unlink()
+            return False
+    if not on or not opts.get("lines"):
+        return False
+    if not existing:
+        with ini.open("x", encoding="utf-8") as f:
+            f.write(config)
+        with preset.open("x", encoding="utf-8") as f:
+            f.write(template)
+    elif old != template.encode():
+        preset.write_text(template, encoding="utf-8")
+    if not dll.exists():
+        with ours.open("rb") as src, dll.open("xb") as dst:
+            shutil.copyfileobj(src, dst)
     return True

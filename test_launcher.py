@@ -130,6 +130,19 @@ class PlanTests(unittest.TestCase):
         with mock.patch.object(steam, "magician_target", lambda u: None):
             self.assertIn("doesn't have", wl.plan_launch(g, self.cfg, {}).problem)
 
+    def test_relative_copy_before_external_installation(self):
+        game = wl.Game("a", "Game", "pc", exe="Games/Standalone/Port/start.exe")
+        with mock.patch.object(wl, "APP_DIR", self.tmp):
+            path = self.tmp / game.exe
+            path.parent.mkdir(parents=True)
+            path.touch()
+            plan = wl.plan_launch(game, self.cfg, {})
+            self.assertEqual(plan.cmd, [str(path)])
+            self.assertEqual(plan.cwd, path.parent)
+            self.assertIsNone(plan.link)
+            path.unlink()
+            self.assertFalse(wl.plan_launch(game, self.cfg, {}).ready)
+
     def test_local_games_add_to_the_cards(self):
         (self.tmp / "launcher.json").write_text(json.dumps({"settings": {"crt": True, "crt_beside_games": False},
                                                             "systems": [{"id": "pc", "name": "PC"}], "games": [
@@ -414,7 +427,7 @@ class FakeProc:
 
 
 class CrtTests(unittest.TestCase):
-    """ReShade beside a game: put there with its settings, all of it taken away again, a DLL not ours left alone."""
+    """ReShade beside a game: put there with its settings, only the matching DLL taken away again, a DLL not ours left alone."""
 
     def test_in_and_out_again(self):
         import crt
@@ -430,10 +443,39 @@ class CrtTests(unittest.TestCase):
         self.assertEqual(sorted(f.name for f in game.iterdir()),
                          ["ArcadeTrainsCRT.ini", "D3D8.dll", "ReShade.ini", "ReShade.log", "dxgi.dll"])
         self.assertFalse(crt.apply(game, rs, opts, False, 1080))
-        self.assertEqual([f.name for f in game.iterdir()], ["D3D8.dll"])
+        self.assertFalse((game / "dxgi.dll").exists())
+        self.assertEqual((game / "ReShade.log").read_text(), "log")
+        self.assertTrue(crt.apply(game, rs, opts, True, 1440))
         (game / "dxgi.dll").write_bytes(b"somebody else's")
         self.assertFalse(crt.apply(game, rs, opts, True, 1080))
         self.assertEqual((game / "dxgi.dll").read_bytes(), b"somebody else's")
+
+
+    def test_existing_files_preserved(self):
+        import crt
+        for name in ("dxgi.dll", "ReShade.ini", crt.PRESET):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "ReShade64.dll").write_bytes(b"crosire")
+                (root / name).write_bytes(b"crosire")
+                for on in (True, False):
+                    self.assertFalse(crt.apply(root, root, dict(dll="dxgi.dll", lines=480), on, 1080))
+                    self.assertEqual((root / name).read_bytes(), b"crosire")
+                    self.assertEqual(len(list(root.iterdir())), 2)
+
+    def test_changed_installation_preserved(self):
+        import crt
+        for name in ("dxgi.dll", "ReShade.ini", crt.PRESET):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "ReShade64.dll").write_bytes(b"crosire")
+                opts = dict(dll="dxgi.dll", lines=480)
+                self.assertTrue(crt.apply(root, root, opts, True, 1080))
+                (root / name).write_bytes(b"crosire custom")
+                for on in (False, True):
+                    self.assertFalse(crt.apply(root, root, opts, on, 1440))
+                    self.assertTrue((root / "dxgi.dll").exists())
+                    self.assertEqual((root / name).read_bytes(), b"crosire custom")
 
 
 class CaptureStopTests(unittest.TestCase):
