@@ -46,7 +46,14 @@ sources and what nobody has checked. `make_setup_doc.py` writes the same as one 
   keeps other PCs out: it adds a blocking rule for RetroArch the first time).
 - **Steam games** start through Steam; the launcher follows the game by its folder to know when it runs and ends, and
   closes only what started from that folder after it.
-- **DisplayMagician shortcuts** are started as they are and followed the same way.
+- **Local arcade cabinet** uses an executable in the game copy. Menu lets you choose online or offline,
+  one or three driving displays and an optional touch display. Offline is the default at launcher startup.
+  A triple layout requires three extended screens, centre primary. Known touch display names and sizes
+  belong in the local options. The launcher checks the topology before applying it temporarily.
+  The cabinet expects a four-view game window. Windows mirrors its lower left view onto the right screen.
+  The game handles the touch surface directly. Physical screen alignment still needs testing.
+  Keep connection details, helper files, player cards, saves and profile URLs outside the repository.
+- **DisplayMagician shortcuts** remain supported for other configurations.
 
 **CRT filter** (Menu): CRT-Royale through ReShade for DuckStation and PCSX2, RetroArch's own for the Nintendo 64. For the
 old PC games it puts ReShade's 32-bit DLL and its settings in the game's own folder, so it is off until

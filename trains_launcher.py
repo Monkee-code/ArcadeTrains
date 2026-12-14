@@ -30,6 +30,7 @@ os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 import pygame  # noqa: E402
 
 import artwork  # noqa: E402
+import cabinet  # noqa: E402
 import crt  # noqa: E402
 import emus  # noqa: E402
 import mascon  # noqa: E402
@@ -626,6 +627,10 @@ class App:
         except (OSError, ValueError):
             st = {}
         self.builds = dict(st.get("builds") or {})
+        self.builds.pop("ddgo_arcade", None)  # network access is opt-in each session
+        self.triple = bool(st.get("triple", False))
+        self.touch = bool(st.get("touch", False))
+        self.cabinet = None
         if st.get("pictures") in artwork.STYLES:
             self.art_style = st["pictures"]
         for key, attr in (("crt", "crt_on"), ("helpers", "helpers_on")):
@@ -648,7 +653,7 @@ class App:
         if self.headless:
             return
         g = self.current_game()
-        st = {"view": self.view, "tab": self.tabs[self.tab]["id"], "game": g.id if g else None, "builds": self.builds,
+        st = {"triple": self.triple, "touch": self.touch, "view": self.view, "tab": self.tabs[self.tab]["id"], "game": g.id if g else None, "builds": self.builds,
               "pictures": self.art_style, "crt": self.crt_on, "helpers": self.helpers_on}
         try:
             STATE_PATH.write_text(json.dumps(st, indent=2), encoding="utf-8")
@@ -804,6 +809,15 @@ class App:
                 return
         self.launch(game)
 
+    def finish_cabinet(self):
+        session, self.cabinet = self.cabinet, None
+        if session:
+            try:
+                session.close()
+            except Exception as e:
+                log(f"Arcade cleanup: {e}")
+                self.notice = ("Check your display settings", [str(e)])
+
     def launch(self, game: Game):
         self.state = "browse"
         eg = self.effective(game)
@@ -831,8 +845,12 @@ class App:
             cmd, env = self.start_command(eg, plan)
             self.watch = None if eg.emulator else steam.FolderRun(Path(cmd[0]).parent)
             try:
+                if (eg.opts or {}).get("cabinet"):
+                    self.cabinet = cabinet.Session()
+                    cmd = [*cmd, *self.cabinet.prepare(cmd[0], eg.opts, self.triple, self.touch)]
                 self.proc = subprocess.Popen(cmd, cwd=str(plan.cwd), env=env)
-            except OSError as e:
+            except (OSError, ValueError, KeyError) as e:
+                self.finish_cabinet()
                 if getattr(e, "winerror", 0) == 740:
                     self.toast(f"{game.title} asks for administrator rights: run the launcher as administrator for it")
                 else:
@@ -872,6 +890,7 @@ class App:
         self.closing.start()
 
     def game_ended(self, killed: bool):
+        self.finish_cabinet()
         title = self.running_game.title if self.running_game else "The game"
         never = bool(self.follow and self.follow.never_came and not getattr(self.follow, "handover", False))
         log(f"{title}: {'closed' if killed else 'never came up' if never else 'ended'} after {self.run_time:.0f} s")
@@ -970,6 +989,14 @@ class App:
             c = self.pads.main()
             if c:
                 self.bridge.update(c.read(), dt, self.game_in_front(dt))
+        if self.cabinet and self.run_time >= self.cabinet.next_check:
+            self.cabinet.next_check = self.run_time + 0.6
+            pids = {self.proc.pid} if self.proc else self.follow.pids
+            try:
+                self.cabinet.desktop.place(artwork.game_window(pids))
+            except OSError as e:
+                log(f"Arcade window: {e}")
+                self.notice = ("Arcade display", [str(e)])
         if self.quit_held():
             self.combo_held += dt
             if self.combo_held >= float(self.config.settings.get("exit_hold_seconds", 1.5)):
@@ -1112,6 +1139,20 @@ class App:
             first = sel_row - ROWS_VISIBLE + 1
         self.first_row[self.tab] = max(0, min(first, rows - ROWS_VISIBLE))
 
+    def toggle_cabinet(self, field):
+        setattr(self, field, not getattr(self, field))
+        self.save_state()
+
+    def card_info(self, folder):
+        try:
+            number = (folder / "card.txt").read_text(encoding="utf-8-sig").strip()
+        except (OSError, UnicodeError):
+            number = ""
+        self.notice = ("Private player card", [
+            number or "No card yet. Start online and insert your card first.",
+            "Press = or numpad + in the game. The server owner must allow your PC.",
+            "After your first login, open the player page from this menu. Keep the ID private."])
+
     def menu_items(self) -> list:
         g = self.current_game()
         c = self.pads.main()
@@ -1119,7 +1160,17 @@ class App:
         if g:
             eg = self.effective(g)
             items.append(("Controller help for this game", lambda: self.show_help(g)))
-            if len(game_versions(g)) > 1:
+            if (eg.opts or {}).get("cabinet"):
+                items += [
+                    (f"Play: {self.version_label(g)}", self.cycle_version),
+                    ("Driving screens: " + ("Three" if self.triple else "One"), lambda: self.toggle_cabinet("triple")),
+                    ("Touch panel: " + ("Auto-detect" if self.touch else "Off"), lambda: self.toggle_cabinet("touch")),
+                    ("Start with these settings", lambda: self.choose(g)),
+                    ("Show my private card ID", lambda: self.card_info(resolve_path(eg.exe, APP_DIR).parent)),
+                ]
+                if eg.opts.get("player_page"):
+                    items.append(("Open player page", lambda: self.open_page(eg.opts["player_page"])))
+            elif len(game_versions(g)) > 1:
                 items.append((f"Version: {self.version_label(g)}", self.cycle_version))
             plan = self.plans.get(g.id)
             if plan and plan.folder and not plan.link:
@@ -1251,7 +1302,7 @@ class App:
         if self.headless or os.name != "nt" or self.busy():
             return
         ready = [g for g in games if self.plans.get(g.id) and self.plans[g.id].ready
-                 and not self.plans[g.id].link]  # something else starts those
+                 and not (g.opts or {}).get("cabinet") and not self.plans[g.id].link]  # something else starts those
         if not ready:
             self.toast("Nothing to capture: none of these games is ready to start")
             return
@@ -1575,6 +1626,8 @@ class App:
     def draw_details(self, g: Game, sel: int, n: int):
         label = self.version_label(g) if len(game_versions(g)) > 1 else ""
         g = self.effective(g)
+        if (g.opts or {}).get("cabinet"):
+            label += (" / 3 screens" if self.triple else " / 1 screen") + (" + touch" if self.touch else "")
         x0 = GRID_LEFT
         y = GRID_TOP + ROWS_VISIBLE * ROW_STEP + 14
         pygame.draw.line(self.screen, (44, 48, 62), (x0, y - 8), (W - x0, y - 8))
@@ -1590,6 +1643,8 @@ class App:
         emu = self.config.emulators.get(g.emulator or "", {}).get("name")
         parts = (g.year, self.system_by_id.get(g.system, {}).get("name", g.system), emu,
                  f"{label}, change in Menu" if label else None)
+        if (g.opts or {}).get("cabinet"):
+            parts = (g.year, label, "Menu to change")
         self.screen.blit(text(" · ".join(str(p) for p in parts if p), 20, DIM), (x0, y))
         self.draw_setup(g, y)
         y += 32
@@ -1942,12 +1997,15 @@ def main(argv=None):
         app.run()
     finally:
         if app:
+            app.finish_cabinet()
             if app.bridge:
                 app.bridge.release()
         pygame.quit()
 
 
 if __name__ == "__main__":
+    import multiprocessing
+    multiprocessing.freeze_support()
     try:
         main()
     except SystemExit:

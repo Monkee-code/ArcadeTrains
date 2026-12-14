@@ -565,7 +565,7 @@
     "also": "keyboard",
     "setup": [
      "The arcade machine has a one-handle controller. This copy carries an add-on called MasconInput that reads controllers; plug the ZUIKI in before the game starts.",
-     "It starts through its DisplayMagician shortcut, which sets the screens up and puts them back afterwards. The launcher follows the game and only ever closes the game itself."
+     "For a local cabinet, choose Play, Driving screens and Touch panel in Menu. For three screens, extend the desktop left and right with the centre primary. Online requires permission from the server owner. Enable NESYS in the service menu and press = or numpad + to insert the card."
     ],
     "sources": [
      "The game's own folder: ue4ss/Mods/MasconInput"
