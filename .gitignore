@@ -10,3 +10,19 @@ controls.json
 launcher-output.txt
 art/
 local-games.json
+
+# Local game data, private cabinet settings and packaged binaries
+Games/
+ROMs/
+Emulators/
+Tools/
+_internal/
+card.txt
+config.json
+*.private
+*.sav
+*.exe
+*.dll
+*.zip
+*.chd
+*.z64

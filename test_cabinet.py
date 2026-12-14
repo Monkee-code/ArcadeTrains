@@ -56,7 +56,7 @@ class CabinetTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name).resolve()
         cfg = self.root / "TG4AC/Config"
         cfg.mkdir(parents=True)
         self.ini = cfg / "DefaultGame.ini"
